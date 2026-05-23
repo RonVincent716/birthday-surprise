@@ -112,7 +112,7 @@ function SurpriseMessages({ messages, onShowWheel }) {
                   <p>{currentMessage.text}</p>
                 </div>
                 <div className="letter-footer">
-                  <span>With love 💕</span>
+                  <span>I have something mga photos na some of them are memorable sayo Click mo lang yung Show pictures Hehe</span>
                 </div>
               </div>
             </div>

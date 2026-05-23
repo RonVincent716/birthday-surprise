@@ -15,56 +15,56 @@ import image9 from './Images/image9.jpg';
 const photos = [
   {
     id: 1,
-    title: 'Birthday Celebration',
-    desc: 'A special day filled with joy!',
+    title: 'Fave Stolen shot',
+    desc: 'So pretty mo here sa dunkin donuts review days mo',
     image: image1
   },
   {
     id: 2,
-    title: 'Spring Memories',
+    title: 'Cb 13 fun run',
     desc: 'Beautiful moments together',
     image: image2
   },
   {
     id: 3,
-    title: 'Coffee Dates',
-    desc: 'Warm conversations and laughter',
+    title: 'CB 13',
+    desc: 'Throwback panahong batak pa sa training haha',
     image: image3
   },
   {
     id: 4,
-    title: 'Sunset Walks',
-    desc: 'Golden hour magic',
+    title: 'CB 13 and 14',
+    desc: 'First sayaw kasama ng mga anak mo Haha',
     image: image4
   },
   {
     id: 5,
-    title: 'Surprise Gifts',
-    desc: 'Presents and happiness',
+    title: 'With daddy winston',
+    desc: 'Tambay sa dorm ni daddy winston',
     image: image5
   },
   {
     id: 6,
-    title: 'Silly Selfies',
-    desc: 'Crazy faces and fun times',
+    title: 'Bits and Bites',
+    desc: 'As i remember birthday to ni Geo',
     image: image6
   },
   {
     id: 7,
-    title: 'Holiday Cheer',
-    desc: 'Festive celebrations',
+    title: 'Queens',
+    desc: 'First Sayaw sa labas with MnM',
     image: image7
   },
   {
     id: 8,
-    title: 'Star Moments',
-    desc: 'Shining bright together',
+    title: 'Coffee Date',
+    desc: 'Iya Coffee our Favorite spot',
     image: image8
   },
   {
     id: 9,
-    title: 'Cherished Times',
-    desc: 'Memories to treasure forever',
+    title: 'Our Last Photo',
+    desc: 'Last pic before ka mang iwan Tyariz ',
     image: image9
   }
 ];

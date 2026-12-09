@@ -130,6 +130,7 @@ export default function MDGraphics({ state, setState }) {
           {byService.length === 0 ? (
             <div className="chart-empty">No jobs in this period</div>
           ) : (
+            <div className="table-scroll">
             <table className="table compact">
               <thead><tr><th>Service</th><th className="num">Jobs</th><th className="num">Billed</th><th className="num">Paid</th></tr></thead>
               <tbody>
@@ -143,6 +144,7 @@ export default function MDGraphics({ state, setState }) {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </div>
       </section>

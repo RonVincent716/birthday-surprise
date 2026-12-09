@@ -99,6 +99,7 @@ export default function CutoffBudget({ state, setState, month, setMonth }) {
                 <h3>Cutoff {n}</h3>
                 <span className="muted">{cutoffRange(month, n)} · {monthLabel(month)}</span>
               </div>
+              <div className="table-scroll">
               <table className="table compact">
                 <thead>
                   <tr><th>Category</th><th className="num">Amount</th><th>Destination</th></tr>
@@ -129,6 +130,7 @@ export default function CutoffBudget({ state, setState, month, setMonth }) {
                   </tr>
                 </tfoot>
               </table>
+              </div>
             </div>
           );
         })}

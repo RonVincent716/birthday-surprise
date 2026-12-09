@@ -80,6 +80,7 @@ export default function Dashboard({ state, month, setMonth, go }) {
           <h3>Location summary — {monthLabel(month)}</h3>
           <span className="muted">Planned distribution, not real bank balances</span>
         </div>
+        <div className="table-scroll">
         <table className="table">
           <thead>
             <tr><th>Account</th><th className="num">Cutoff 1</th><th className="num">Cutoff 2</th><th className="num">Month</th></tr>
@@ -103,6 +104,7 @@ export default function Dashboard({ state, month, setMonth, go }) {
             </tr>
           </tfoot>
         </table>
+        </div>
       </section>
 
       <section className="card">

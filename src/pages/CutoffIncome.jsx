@@ -24,6 +24,7 @@ export default function CutoffIncome({ state, setState }) {
         Cutoff 1 covers days 1–15, cutoff 2 covers day 16 to month end.
       </p>
       <div className="card">
+        <div className="table-scroll">
         <table className="table">
           <thead>
             <tr>
@@ -69,6 +70,7 @@ export default function CutoffIncome({ state, setState }) {
             </tr>
           </tfoot>
         </table>
+        </div>
       </div>
     </div>
   );

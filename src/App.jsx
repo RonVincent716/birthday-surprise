@@ -24,7 +24,7 @@ const NAV = [
   { id: 'data', label: 'Data & Backup', icon: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3' },
 ];
 
-export default function App() {
+export default function App({ onSignOut }) {
   const [state, setState] = useState(loadState);
   const [page, setPage] = useState('dashboard');
   const [month, setMonth] = useState(() => {
@@ -76,7 +76,15 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <div className="sidebar-foot">Saved automatically in this browser</div>
+        <div className="sidebar-foot">
+          <button className="nav-item signout-btn" onClick={onSignOut}>
+            <svg viewBox="0 0 24 24" className="nav-icon" aria-hidden="true">
+              <path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 17l-5-5 5-5M5 12h11" />
+            </svg>
+            Sign out
+          </button>
+          <div>Saved automatically in this browser</div>
+        </div>
       </aside>
 
       <div className="scrim" onClick={() => setNavOpen(false)} />

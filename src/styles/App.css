@@ -247,3 +247,15 @@
 .status-pending { background: #fff4d6; color: #8a5a00; }
 .status-done { background: #e6f0fd; color: #1b5fb0; }
 .status-delivered { background: #e6f4ea; color: #146c2e; }
+
+/* ---------- login ---------- */
+.signout-btn { width: 100%; margin-bottom: 8px; }
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--sidebar); }
+.login-card { width: 100%; max-width: 380px; background: var(--surface); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25); }
+.login-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.login-title { font-size: 20px; font-weight: 700; }
+.login-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--text-2); }
+.login-field input { width: 100%; padding: 9px 11px; font-size: 15px; }
+.login-card .alert { margin-top: 0; }
+.login-btn { padding: 10px; font-size: 15px; font-weight: 600; justify-content: center; }
+.login-btn:disabled { opacity: 0.7; cursor: wait; }

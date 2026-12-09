@@ -1,7 +1,7 @@
 {
-  "name": "birthday-surprise-react",
+  "name": "finance-tracker",
   "version": "1.0.0",
-  "description": "Interactive Birthday Surprise App with React",
+  "description": "Cutoff-based personal finance tracker",
   "private": true,
   "type": "module",
   "dependencies": {

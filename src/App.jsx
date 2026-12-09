@@ -1,53 +1,104 @@
-import React, { useState } from 'react';
-import './styles/App.css';  // Changed to look in styles folder
-import SurpriseMessages from './components/SurpriseMessages';
-import GiftBox from './components/GiftBox';
-import PhotoWheel from './components/PhotoWheel';
+import React, { useEffect, useState } from 'react';
+import { loadState, STORAGE_KEY } from './data';
+import Dashboard from './pages/Dashboard.jsx';
+import CutoffIncome from './pages/CutoffIncome.jsx';
+import CutoffBudget from './pages/CutoffBudget.jsx';
+import Transactions from './pages/Transactions.jsx';
+import MonthlySummary from './pages/MonthlySummary.jsx';
+import Guide from './pages/Guide.jsx';
+import BusinessHub from './pages/BusinessHub.jsx';
+import DataSettings from './pages/DataSettings.jsx';
+import './styles/App.css';
 
-function App() {
-  const [showWheel, setShowWheel] = useState(false);
-  const [isGiftOpened, setIsGiftOpened] = useState(false);
+const NAV = [
+  { section: 'Personal' },
+  { id: 'dashboard', label: 'Dashboard', icon: 'M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z' },
+  { id: 'income', label: 'Cutoff Income', icon: 'M2 6h20v12H2V6zm10 3a3 3 0 100 6 3 3 0 000-6zM5 9v6M19 9v6' },
+  { id: 'budget', label: 'Cutoff Budget', icon: 'M4 4h16v4H4V4zm0 6h10v4H4v-4zm0 6h13v4H4v-4z' },
+  { id: 'transactions', label: 'Transactions', icon: 'M4 7h13l-3-3M20 17H7l3 3' },
+  { id: 'summary', label: 'Monthly Summary', icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
+  { section: 'Business' },
+  { id: 'business', label: 'Business', icon: 'M3 8h18v12H3V8zm5 0V5a1 1 0 011-1h6a1 1 0 011 1v3M3 13h18' },
+  { section: 'Help' },
+  { id: 'guide', label: 'How to Use', icon: 'M12 2a10 10 0 100 20 10 10 0 000-20zm0 7v8m0-11v.01' },
+  { id: 'data', label: 'Data & Backup', icon: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3' },
+];
 
-  const messages = [
-    {
-      id: 1,
-      emoji: "\uD83C\uDF82",
-      text: "Happy Birthday to the most amazing person I know! \uD83C\uDF82\n\nEvery day with you is a gift, and today we celebrate YOU. Your smile brightens my world, your kindness inspires me, and your presence makes everything better.\n\nMay this year bring you endless joy, beautiful surprises, and all the love you deserve. \u2728 Labarn lang diha and see you soon :)"
-    }
-  ];
+export default function App() {
+  const [state, setState] = useState(loadState);
+  const [page, setPage] = useState('dashboard');
+  const [month, setMonth] = useState(() => {
+    const today = new Date().toISOString().slice(0, 7);
+    const s = loadState();
+    return s.months.includes(today) ? today : s.months[0];
+  });
+  const [navOpen, setNavOpen] = useState(false);
 
-  const handleGiftClick = () => {
-    setIsGiftOpened(true);
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }, [state]);
+
+  useEffect(() => {
+    if (!state.months.includes(month)) setMonth(state.months[0]);
+  }, [state.months, month]);
+
+  const go = (id) => {
+    setPage(id);
+    setNavOpen(false);
   };
 
-  const handleShowWheel = () => {
-    setShowWheel(true);
-  };
+  const props = { state, setState, month, setMonth, go };
+  const current = NAV.find((n) => n.id === page);
 
   return (
-    <div className="app">
-      {!isGiftOpened ? (
-        <div className="gift-screen">
-          <div className="gift-intro">
-            <h1 className="gift-title">✨ A Special Surprise Awaits ✨</h1>
-            <p className="gift-subtitle">Click the gift box to begin your birthday journey</p>
+    <div className={`app ${navOpen ? 'nav-open' : ''}`}>
+      <aside className="sidebar">
+        <div className="brand">
+          <span className="brand-mark">₱</span>
+          <div>
+            <div className="brand-name">Finance Tracker</div>
+            <div className="brand-sub">Cutoff budgeting</div>
           </div>
-          <GiftBox onClick={handleGiftClick} />
         </div>
-      ) : !showWheel ? (
-        <div className="letter-screen">
-          <SurpriseMessages 
-            messages={messages} 
-            onShowWheel={handleShowWheel}
-          />
+        <nav>
+          {NAV.map((n) => n.section ? (
+            <div key={n.section} className="nav-section">{n.section}</div>
+          ) : (
+            <button
+              key={n.id}
+              className={`nav-item ${page === n.id ? 'active' : ''}`}
+              onClick={() => go(n.id)}
+            >
+              <svg viewBox="0 0 24 24" className="nav-icon" aria-hidden="true">
+                <path d={n.icon} />
+              </svg>
+              {n.label}
+            </button>
+          ))}
+        </nav>
+        <div className="sidebar-foot">Saved automatically in this browser</div>
+      </aside>
+
+      <div className="scrim" onClick={() => setNavOpen(false)} />
+
+      <main className="main">
+        <header className="topbar">
+          <button className="menu-btn" onClick={() => setNavOpen(true)} aria-label="Open menu">
+            ☰
+          </button>
+          <h1>{current?.label}</h1>
+        </header>
+        <div className="content">
+          {page === 'dashboard' && <Dashboard {...props} />}
+          {page === 'income' && <CutoffIncome {...props} />}
+          {page === 'budget' && <CutoffBudget {...props} />}
+          {page === 'transactions' && <Transactions {...props} />}
+          {page === 'summary' && <MonthlySummary {...props} />}
+          {page === 'business' && <BusinessHub {...props} />}
+          {page === 'guide' && <Guide {...props} />}
+          {page === 'data' && <DataSettings {...props} />}
         </div>
-      ) : (
-        <div className="wheel-screen">
-          <PhotoWheel />
-        </div>
-      )}
+      </main>
     </div>
   );
 }
-
-export default App;

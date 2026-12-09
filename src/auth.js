@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
+  GoogleAuthProvider,
   onAuthStateChanged,
+  signInWithPopup,
+  signInWithRedirect,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut as fbSignOut,
@@ -17,6 +20,21 @@ export const signUp = (email, password) => createUserWithEmailAndPassword(auth, 
 export const resetPassword = (email) => sendPasswordResetEmail(auth, email.trim());
 export const signOut = () => fbSignOut(auth);
 
+// Google sign-in: a popup window; falls back to a full-page redirect if the browser blocks popups.
+export async function signInWithGoogle() {
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (e) {
+    if (e?.code === 'auth/popup-blocked' || e?.code === 'auth/operation-not-supported-in-this-environment') {
+      await signInWithRedirect(auth, provider);
+    } else {
+      throw e;
+    }
+  }
+}
+
 const MESSAGES = {
   'auth/invalid-email': 'That email address is not valid.',
   'auth/invalid-credential': 'Wrong email or password.',
@@ -27,7 +45,10 @@ const MESSAGES = {
   'auth/too-many-requests': 'Too many attempts. Wait a few minutes and try again.',
   'auth/network-request-failed': 'No internet connection.',
   'auth/operation-not-allowed': 'Email/Password sign-in is not turned on in Firebase.',
-  'auth/unauthorized-domain': 'This website is not in Firebase’s Authorized domains list.',
+  'auth/popup-closed-by-user': 'Google sign-in was closed before finishing.',
+  'auth/cancelled-popup-request': 'Google sign-in was closed before finishing.',
+  'auth/account-exists-with-different-credential': 'This email already has an account. Sign in with email and password.',
+  'auth/unauthorized-domain':'This website is not in Firebase’s Authorized domains list.',
 };
 export const authMessage = (e) => MESSAGES[e?.code] || e?.message || 'Something went wrong.';
 

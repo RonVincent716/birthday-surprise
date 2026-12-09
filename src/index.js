@@ -1,24 +1,62 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
 import Login from './pages/Login.jsx';
-import { isSignedIn, signOut } from './auth.js';
+import { firebaseReady } from './firebase.js';
+import { signOut, useCloudState, watchUser } from './auth.js';
 import './styles/index.css';
 import './styles/App.css';
 
-function Root() {
-  const [signedIn, setSignedIn] = useState(isSignedIn);
+function Screen({ children }) {
+  return (
+    <div className="login-wrap">
+      <div className="login-card login-status">{children}</div>
+    </div>
+  );
+}
 
-  if (!signedIn) return <Login onSuccess={() => setSignedIn(true)} />;
+function SignedInApp({ user }) {
+  const { state, setState, error, flush } = useCloudState(user.uid);
+
+  if (!state) {
+    return (
+      <Screen>
+        {error ? <div className="alert">Could not load your data: {error}</div> : 'Loading your data…'}
+      </Screen>
+    );
+  }
 
   return (
     <App
-      onSignOut={() => {
-        signOut();
-        setSignedIn(false);
+      state={state}
+      setState={setState}
+      userEmail={user.email}
+      syncError={error}
+      onSignOut={async () => {
+        await flush();
+        await signOut();
       }}
     />
   );
+}
+
+function Root() {
+  const [user, setUser] = useState(undefined); // undefined = still checking
+
+  useEffect(() => (firebaseReady ? watchUser(setUser) : undefined), []);
+
+  if (!firebaseReady) {
+    return (
+      <Screen>
+        <div className="alert">
+          Firebase is not set up yet. Add the REACT_APP_FIREBASE_* environment variables and rebuild.
+        </div>
+      </Screen>
+    );
+  }
+  if (user === undefined) return <Screen>Loading…</Screen>;
+  if (!user) return <Login />;
+  return <SignedInApp key={user.uid} user={user} />;
 }
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

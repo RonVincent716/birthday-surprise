@@ -259,3 +259,7 @@
 .login-card .alert { margin-top: 0; }
 .login-btn { padding: 10px; font-size: 15px; font-weight: 600; justify-content: center; }
 .login-btn:disabled { opacity: 0.7; cursor: wait; }
+.login-links { display: flex; justify-content: space-between; gap: 12px; }
+.login-status { text-align: center; color: var(--text-2); }
+.signed-in-as { color: #c9d4e8; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 2px; }
+.sync-error { color: #ff9b9b; }

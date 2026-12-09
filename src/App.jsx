@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { loadState, STORAGE_KEY } from './data';
 import Dashboard from './pages/Dashboard.jsx';
 import CutoffIncome from './pages/CutoffIncome.jsx';
 import CutoffBudget from './pages/CutoffBudget.jsx';
@@ -24,19 +23,13 @@ const NAV = [
   { id: 'data', label: 'Data & Backup', icon: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3' },
 ];
 
-export default function App({ onSignOut }) {
-  const [state, setState] = useState(loadState);
+export default function App({ state, setState, userEmail, syncError, onSignOut }) {
   const [page, setPage] = useState('dashboard');
   const [month, setMonth] = useState(() => {
     const today = new Date().toISOString().slice(0, 7);
-    const s = loadState();
-    return s.months.includes(today) ? today : s.months[0];
+    return state.months.includes(today) ? today : state.months[0];
   });
   const [navOpen, setNavOpen] = useState(false);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }, [state]);
 
   useEffect(() => {
     if (!state.months.includes(month)) setMonth(state.months[0]);
@@ -83,7 +76,8 @@ export default function App({ onSignOut }) {
             </svg>
             Sign out
           </button>
-          <div>Saved automatically in this browser</div>
+          <div className="signed-in-as" title={userEmail}>{userEmail}</div>
+          <div>{syncError ? <span className="sync-error">Not saved: {syncError}</span> : 'Saved to your account automatically'}</div>
         </div>
       </aside>
 

@@ -1,34 +1,44 @@
 import React, { useState } from 'react';
-import { hasAccount, createAccount, signIn } from '../auth.js';
+import { authMessage, resetPassword, signIn, signUp } from '../auth.js';
 
-export default function Login({ onSuccess }) {
-  const [setup] = useState(() => !hasAccount());
-  const [username, setUsername] = useState('');
+const TITLES = {
+  signin: 'Sign in to continue',
+  signup: 'Create your account',
+  reset: 'Reset your password',
+};
+
+export default function Login() {
+  const [mode, setMode] = useState('signin');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+
+  const switchTo = (m) => {
+    setMode(m);
+    setError('');
+    setNotice('');
+  };
 
   const submit = async (e) => {
     e.preventDefault();
     setError('');
-    if (!username.trim() || !password) return setError('Enter a username and password.');
-    if (setup) {
-      if (password.length < 6) return setError('Password must be at least 6 characters.');
-      if (password !== confirm) return setError('Passwords do not match.');
-    }
+    setNotice('');
+    if (!email.trim()) return setError('Enter your email.');
+    if (mode !== 'reset' && !password) return setError('Enter your password.');
+    if (mode === 'signup' && password !== confirm) return setError('Passwords do not match.');
     setBusy(true);
     try {
-      if (setup) {
-        await createAccount(username, password);
-        onSuccess();
-      } else if (await signIn(username, password)) {
-        onSuccess();
-      } else {
-        setError('Wrong username or password.');
+      if (mode === 'signin') await signIn(email, password);
+      else if (mode === 'signup') await signUp(email, password);
+      else {
+        await resetPassword(email);
+        setNotice('Check your email for a link to reset your password.');
       }
-    } catch {
-      setError('Login is not available in this browser.');
+    } catch (err) {
+      setError(authMessage(err));
     }
     setBusy(false);
   };
@@ -40,37 +50,36 @@ export default function Login({ onSuccess }) {
           <span className="brand-mark">₱</span>
           <div>
             <div className="login-title">Finance Tracker</div>
-            <div className="muted">{setup ? 'Create your login' : 'Sign in to continue'}</div>
+            <div className="muted">{TITLES[mode]}</div>
           </div>
         </div>
 
-        {setup && (
-          <p className="hint">
-            First time here. Choose a username and password. You'll need them to open the tracker in this browser.
-          </p>
-        )}
-
         <label className="login-field">
-          <span>Username</span>
+          <span>Email</span>
           <input
             className="input-blue"
-            autoComplete="username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             autoFocus
           />
         </label>
-        <label className="login-field">
-          <span>Password</span>
-          <input
-            className="input-blue"
-            type="password"
-            autoComplete={setup ? 'new-password' : 'current-password'}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </label>
-        {setup && (
+
+        {mode !== 'reset' && (
+          <label className="login-field">
+            <span>Password</span>
+            <input
+              className="input-blue"
+              type="password"
+              autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </label>
+        )}
+
+        {mode === 'signup' && (
           <label className="login-field">
             <span>Confirm password</span>
             <input
@@ -84,10 +93,22 @@ export default function Login({ onSuccess }) {
         )}
 
         {error && <div className="alert">{error}</div>}
+        {notice && <div className="notice">{notice}</div>}
 
         <button className="btn primary login-btn" type="submit" disabled={busy}>
-          {busy ? 'Please wait…' : setup ? 'Create login' : 'Sign in'}
+          {busy ? 'Please wait…' : mode === 'signin' ? 'Sign in' : mode === 'signup' ? 'Create account' : 'Send reset link'}
         </button>
+
+        <div className="login-links">
+          {mode === 'signin' ? (
+            <>
+              <button type="button" className="link" onClick={() => switchTo('signup')}>Create an account</button>
+              <button type="button" className="link" onClick={() => switchTo('reset')}>Forgot password?</button>
+            </>
+          ) : (
+            <button type="button" className="link" onClick={() => switchTo('signin')}>Back to sign in</button>
+          )}
+        </div>
       </form>
     </div>
   );

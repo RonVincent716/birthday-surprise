@@ -88,7 +88,7 @@ export default function DataSettings({ state, setState }) {
         </div>
         <div className="card">
           <h3>Backup</h3>
-          <p className="muted">Data is stored in this browser only. Export a backup before a new year or before switching devices.</p>
+          <p className="muted">Data is saved to your account and syncs across devices. Exporting a backup now and then is still a good idea.</p>
           <div className="form-actions">
             <button className="btn primary" onClick={exportJson}>Export backup (JSON)</button>
             <button className="btn" onClick={() => fileRef.current.click()}>Import backup</button>
